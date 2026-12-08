@@ -54,11 +54,11 @@ header nav a.l{color:var(--mut);text-decoration:none}
 .pill{font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
 .hero h1{font-size:clamp(40px,8vw,68px);line-height:1.04;letter-spacing:-.04em;max-width:13ch}
 .hero .lead{font-size:clamp(17px,2.2vw,20px);max-width:34em}
-form{display:flex;gap:6px;width:100%;max-width:470px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;margin-top:6px}
-form input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;padding:0 14px;min-height:46px;border-radius:999px}
+#f{display:flex;gap:6px;width:100%;max-width:470px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px;margin-top:6px}
+#f input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;padding:0 14px;min-height:46px;border-radius:999px}
 .msg{min-height:22px;font-size:14px}.ok{color:var(--ink)}.err{color:#c0362c}
 .small{font-size:13px;color:var(--mut)}
-@media(max-width:420px){form{flex-direction:column;border-radius:22px}form .btn{width:100%}}
+@media(max-width:420px){#f{flex-direction:column;border-radius:22px}#f .btn{width:100%}}
 </style>
 <section class="w hero" id="top">
 <span class="pill up"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#e8833a;margin-right:8px;vertical-align:1px;animation:pulse 1.8s infinite"></i>Bientôt sur iPhone et Android</span>
@@ -70,6 +70,41 @@ form input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter,sans
 <button class="btn" type="submit">Je m'inscris</button>
 </form>
 <p class="msg" id="msg" aria-live="polite"></p>
+<style>
+.qz{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;text-align:left;display:flex;flex-direction:column;gap:20px;animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.qz .hd{display:flex;gap:12px;align-items:center}.qz .hd b{font-size:17px}.qz .hd p{font-size:14px;color:var(--mut)}
+.qz fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.qz legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;transition:all .2s}
+.chips input:checked+span{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+.chips input:focus-visible+span{outline:2px solid var(--or);outline-offset:2px}
+.qz .row{display:flex;gap:10px;flex-wrap:wrap}.qz .row .btn{flex:1 1 140px}
+.qz .skip{background:none;color:var(--mut);border:1px solid var(--line)}
+</style>
+<form class="qz" id="qz" hidden>
+<div class="hd"><svg class="owl" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 14V8l6 4M32 14V8l-6 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="26" cy="21" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="14" cy="21" r="2.2" fill="currentColor"/><circle cx="26" cy="21" r="2.2" fill="currentColor"/><path d="M18 29l2 3 2-3" fill="none" stroke="#e8833a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Merci, vous êtes sur la liste !</b><p>3 questions, 20 secondes, pour construire Hulotte avec vous. C'est facultatif.</p></div></div>
+<fieldset><legend>Qu'est-ce qui vous fait perdre le plus de temps ?</legend><div class="chips">
+<label><input type="radio" name="q1" value="ecole"><span>Les mots et mails de l'école</span></label>
+<label><input type="radio" name="q1" value="rdv"><span>Les rendez-vous et activités</span></label>
+<label><input type="radio" name="q1" value="coord"><span>Me coordonner avec l'autre parent</span></label>
+<label><input type="radio" name="q1" value="anniv"><span>Les anniversaires et invitations</span></label></div></fieldset>
+<fieldset><legend>Quelle fonction compte le plus pour vous ?</legend><div class="chips">
+<label><input type="radio" name="q2" value="photo"><span>Photo du mot → agenda</span></label>
+<label><input type="radio" name="q2" value="rappel"><span>Les rappels la veille</span></label>
+<label><input type="radio" name="q2" value="partage"><span>L'agenda partagé</span></label>
+<label><input type="radio" name="q2" value="liste"><span>Les listes à préparer</span></label></div></fieldset>
+<fieldset><legend>À partir de quel prix par mois Hulotte serait trop cher pour vous ?</legend><div class="chips">
+<label><input type="radio" name="q3" value="3"><span>Dès 3 €</span></label>
+<label><input type="radio" name="q3" value="5"><span>Dès 5 €</span></label>
+<label><input type="radio" name="q3" value="8"><span>Dès 8 €</span></label>
+<label><input type="radio" name="q3" value="10"><span>Dès 10 €</span></label>
+<label><input type="radio" name="q3" value="plus"><span>Au-delà de 10 €</span></label></div></fieldset>
+<p class="err" id="qerr" style="margin:0;font-size:14px;color:#c0362c" aria-live="polite"></p>
+<div class="row"><button type="button" class="btn skip" id="qskip">Passer</button><button type="submit" class="btn">Envoyer mes réponses</button></div>
+</form>
 <p class="small">Moins cher qu'un café par semaine. Tarif fondateur à vie pour les 300 premiers inscrits.</p>
 <p class="small">Maquette : les inscriptions ne sont pas encore enregistrées.</p>
 </section>
@@ -181,7 +216,12 @@ f.addEventListener('submit',e=>{
 e.preventDefault();
 const v=em.value.trim();
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg.className='msg err';msg.textContent='Vérifiez votre adresse e-mail.';em.focus();return;}
-msg.className='msg ok';msg.textContent="Merci ! Dans la version en ligne, votre adresse sera enregistrée ici.";
+msg.className='msg';msg.textContent='';f.hidden=true;
+const qz=document.getElementById('qz');qz.hidden=false;
+const done=t=>{qz.hidden=true;msg.className='msg ok';msg.textContent=t};
+document.getElementById('qskip').onclick=()=>done("C'est noté. On vous prévient dès la sortie.");
+qz.onsubmit=ev=>{ev.preventDefault();if(!qz.querySelector('input:checked')){document.getElementById('qerr').textContent='Choisissez au moins une réponse, ou passez.';return}done('Merci pour vos réponses ! On vous prévient dès la sortie.')};
+qz.addEventListener('change',()=>{document.getElementById('qerr').textContent=''});
 em.value='';
 });
 const els=document.querySelectorAll('h2,.pb,.st,.pc,.faq details,.price > p');
